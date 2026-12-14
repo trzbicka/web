@@ -328,6 +328,35 @@ footer .jmeno { font: 700 22px/1.2 'Bricolage', sans-serif; color: var(--white);
 .text th { font-weight: 700; }
 .platnost { color: var(--ink2); font-size: 17px; }
 
+/* Návody: seznam článků na úvodní stránce i v přehledu */
+.navody { list-style: none; margin: 0; padding: 0; }
+.navody li { border-bottom: 1.5px solid var(--line); }
+.navody li:first-child { border-top: 1.5px solid var(--line); }
+.navody a { display: grid; gap: 4px; padding: 18px 0; color: var(--ink); text-decoration: none; }
+.navody .n-nadpis { font: 700 23px/1.2 'Bricolage', sans-serif; letter-spacing: -0.01em; color: var(--green); text-wrap: balance; }
+.navody a:hover .n-nadpis { text-decoration: underline; text-underline-offset: 4px; }
+.navody .n-popis { color: var(--ink2); }
+.navody time { color: var(--ink2); font-size: 16px; }
+.dva .navody { margin-top: -18px; }
+.blog .shrnuti { margin-bottom: 36px; }
+
+/* Článek */
+.clanek { padding-bottom: 40px; }
+.drobky { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.clanek h1 { margin: 0 0 8px; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+.clanek h3 { font-size: 22px; margin: 28px 0 6px; }
+.clanek ol { padding-left: 26px; }
+.clanek ol li { margin: 10px 0; padding-left: 4px; }
+.clanek ol li::marker { font-weight: 700; color: var(--green); }
+.clanek .pozor { border-left: 5px solid var(--tally); background: var(--white); border-radius: 0 12px 12px 0; padding: 14px 20px; }
+.clanek .cisla { font-variant-numeric: tabular-nums; }
+.clanek td:last-child, .clanek th:last-child { padding-right: 0; }
+.vyzva { margin-top: 48px; background: var(--white); border: 1.5px solid var(--line); border-radius: 16px; padding: 26px 28px 28px; }
+.vyzva .vyzva-nadpis { font: 800 28px/1.1 'Bricolage', sans-serif; letter-spacing: -0.02em; margin: 0 0 8px; }
+.vyzva p { margin: 0 0 20px; color: var(--ink2); }
+.dalsi { max-width: 44em; padding-bottom: 72px; }
+.dalsi h2 { font-size: 28px; margin-bottom: 18px; }
+
 @media (max-width: 900px) {
   .uvod { grid-template-columns: 1fr; gap: 44px; padding-block: 16px 64px; }
   .uvod-telefon { max-width: 340px; }
