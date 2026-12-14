@@ -443,3 +443,7 @@ footer .jmeno { font: 700 22px/1.2 'Bricolage', sans-serif; color: var(--white);
   .faq summary { font-size: 19px; }
   .zaver p { font-size: 19px; }
 }
+
+/* Odkaz na návod k instalaci pod tlačítky na konci stránky */
+.zaver p.zaver-pozn { margin: 18px 0 0; font-size: 17px; }
+.zaver p.zaver-pozn a { color: inherit; text-underline-offset: 3px; }

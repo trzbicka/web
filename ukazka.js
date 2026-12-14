@@ -213,6 +213,14 @@
     kresby.forEach(function (k) { hk.observe(k); });
   } else kresby.forEach(function (k) { k.classList.add('kresli'); });
 
+  // ---------- Odkaz na otázku: rovnou ji rozbalí ----------
+  function otevriOtazku() {
+    var d = location.hash && document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === 'DETAILS') d.open = true;
+  }
+  window.addEventListener('hashchange', otevriOtazku);
+  otevriOtazku();
+
   // ---------- Galerie ----------
   var pas = document.getElementById('pas');
   if (pas) {
