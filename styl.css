@@ -1,0 +1,160 @@
+/* Tržbička: stejné barvy a písmo jako aplikace. Papír, inkoust, zelená bankovek,
+   žlutá jen ve znaku. Písma jsou přímo na webu, nic se nenačítá odjinud. */
+@font-face { font-family: 'Bricolage'; src: url('/fonty/BricolageGrotesque_800ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Bricolage'; src: url('/fonty/BricolageGrotesque_700Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Atkinson'; src: url('/fonty/AtkinsonHyperlegibleNext_400Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Atkinson'; src: url('/fonty/AtkinsonHyperlegibleNext_700Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  --paper: #F3F5F0;
+  --paper2: #E6EBE5;
+  --white: #FFFFFF;
+  --ink: #14241D;
+  --ink2: #3F4F47;
+  --line: #C3CDC6;
+  --green: #0F6B4F;
+  --green-press: #0B573F;
+  --green-edge: #08402F;
+  --green-tint: #DCEBE2;
+  --env: #D2E2D7;
+  --env-edge: #5E7A6B;
+  --tally: #F2B630;
+  --wrap: 1080px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 19px/1.55 'Atkinson', system-ui, sans-serif;
+}
+a { color: var(--green); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+a:hover { color: var(--green-press); }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+b, strong { font-weight: 700; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+/* Záhlaví */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
+.znacka { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--green); }
+.znacka span { font: 800 30px/1 'Bricolage', sans-serif; letter-spacing: -0.8px; }
+.top nav a { color: var(--ink2); font-weight: 700; font-size: 17px; text-decoration: none; }
+.top nav a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Úvod */
+.uvod { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 56px; align-items: center; padding-block: 40px 72px; }
+h1 {
+  font: 800 clamp(44px, 6.4vw, 76px)/0.98 'Bricolage', sans-serif;
+  letter-spacing: -0.035em;
+  margin: 0 0 22px;
+  text-wrap: balance;
+}
+.uvod p.sub { font-size: 21px; color: var(--ink2); margin: 0 0 30px; max-width: 30em; }
+.tlacitka { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 60px; padding: 0 24px;
+  border-radius: 14px;
+  font: 700 19px/1 'Atkinson', sans-serif;
+  text-decoration: none;
+  transition: transform 70ms, border-bottom-width 70ms;
+}
+.btn.hlavni { background: var(--green); color: var(--white); border-bottom: 5px solid var(--green-edge); }
+.btn.hlavni:hover { background: var(--green-press); color: var(--white); }
+.btn.hlavni:active { border-bottom-width: 2px; transform: translateY(3px); }
+.btn.vedlejsi { background: var(--white); color: var(--ink); border: 2px solid var(--ink2); border-bottom-width: 5px; }
+.btn.vedlejsi:hover { color: var(--ink); background: var(--paper2); }
+.btn.vedlejsi:active { border-bottom-width: 2px; transform: translateY(3px); }
+.btn svg { flex: none; }
+.pozn { margin: 16px 0 0; font-size: 16px; color: var(--ink2); }
+
+/* Tiskopis: dnešní tržby jako v aplikaci */
+.tiskopis {
+  background: var(--white);
+  border-radius: 6px 6px 0 0;
+  padding: 26px 26px 34px;
+  position: relative;
+  box-shadow: 0 2px 0 var(--line);
+  /* zoubkovaný spodní okraj útržku */
+  -webkit-mask: radial-gradient(9px at 50% 100%, #0000 97%, #000) 50% / 22px 100% repeat-x;
+  mask: radial-gradient(9px at 50% 100%, #0000 97%, #000) 50% / 22px 100% repeat-x;
+}
+.obalka { background: var(--env); border: 1.5px solid var(--env-edge); border-radius: 12px; padding: 16px 18px 14px; }
+.obalka .l { font-weight: 700; font-size: 16px; color: var(--ink2); }
+.obalka .v { font: 800 52px/1.05 'Bricolage', sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 4px 0 6px; }
+.obalka .f { display: flex; justify-content: space-between; font-size: 15px; color: var(--ink2); }
+.radky { list-style: none; margin: 14px 0 0; padding: 0; }
+.radky li { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 12px; min-height: 58px; border-bottom: 1.5px solid var(--line); }
+.radky .cas { color: var(--ink2); font-size: 16px; font-variant-numeric: tabular-nums; }
+.radky .castka { font: 700 25px/1.1 'Bricolage', sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.radky .castka small { display: block; font: 400 14px/1.2 'Atkinson', sans-serif; color: var(--ink2); letter-spacing: 0; }
+.stitek { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 8px; background: var(--green-tint); color: var(--green); font-weight: 700; font-size: 15px; }
+
+/* Jediný pohyb na stránce: nejnovější platba dopadne do tiskopisu */
+@media (prefers-reduced-motion: no-preference) {
+  .radky li.nova { animation: dopad 420ms cubic-bezier(.2, .9, .3, 1.2) 700ms both; }
+  .radky li.nova .stitek { animation: razitko 260ms ease-out 1150ms both; }
+  @keyframes dopad { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+  @keyframes razitko { from { opacity: 0; transform: scale(1.5) rotate(-6deg); } to { opacity: 1; transform: none; } }
+}
+
+/* Obsahové části */
+section.cast { padding: 64px 0; border-top: 1.5px solid var(--line); }
+h2 { font: 800 clamp(32px, 4vw, 44px)/1.05 'Bricolage', sans-serif; letter-spacing: -0.025em; margin: 0 0 28px; max-width: 18em; }
+h3 { font: 700 24px/1.2 'Bricolage', sans-serif; letter-spacing: -0.01em; margin: 0 0 6px; }
+.kroky { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; counter-reset: krok; }
+.kroky li { counter-increment: krok; }
+.kroky li::before {
+  content: counter(krok);
+  display: block;
+  font: 800 64px/1 'Bricolage', sans-serif;
+  color: var(--green);
+  margin-bottom: 12px;
+}
+.kroky p, .dva p { margin: 0; color: var(--ink2); }
+.dva { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.seznam { margin: 0; padding: 0; list-style: none; }
+.seznam li { padding: 14px 0 14px 34px; border-bottom: 1.5px solid var(--line); position: relative; }
+.seznam li:last-child { border-bottom: 0; }
+.seznam li::before {
+  content: ''; position: absolute; left: 2px; top: 22px; width: 18px; height: 10px;
+  border-left: 3px solid var(--green); border-bottom: 3px solid var(--green); transform: rotate(-45deg);
+}
+.datum { font: 800 clamp(56px, 9vw, 112px)/0.9 'Bricolage', sans-serif; letter-spacing: -0.04em; color: var(--green); margin: 0 0 18px; }
+
+/* Pata */
+footer { background: var(--ink); color: #DCE3DE; padding: 44px 0 56px; margin-top: 24px; font-size: 16px; }
+footer a { color: var(--white); }
+footer .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; }
+footer p { margin: 0 0 6px; }
+footer .jmeno { font: 700 22px/1.2 'Bricolage', sans-serif; color: var(--white); margin-bottom: 10px; }
+
+/* Text zásad */
+.text { max-width: 44em; padding-block: 24px 72px; }
+.text h1 { font-size: clamp(38px, 5vw, 56px); }
+.text h2 { font-size: 28px; margin: 44px 0 12px; }
+.text p, .text li { color: var(--ink); }
+.text ul { padding-left: 22px; }
+.text li { margin: 6px 0; }
+.text .shrnuti { background: var(--green-tint); border-radius: 12px; padding: 18px 22px; font-size: 20px; }
+.text table { border-collapse: collapse; width: 100%; font-size: 17px; }
+.text td, .text th { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1.5px solid var(--line); }
+.text th { font-weight: 700; }
+.platnost { color: var(--ink2); font-size: 17px; }
+
+@media (max-width: 860px) {
+  .uvod { grid-template-columns: 1fr; gap: 40px; padding-block-start: 16px; }
+  .kroky, .dva, footer .wrap { grid-template-columns: 1fr; gap: 28px; }
+  .kroky li::before { font-size: 52px; }
+  section.cast { padding: 48px 0; }
+}
+@media (max-width: 420px) {
+  body { font-size: 18px; }
+  .tiskopis { padding: 20px 16px 30px; }
+  .obalka .v { font-size: 44px; }
+  .btn { width: 100%; }
+  .top nav { display: none; }
+}
