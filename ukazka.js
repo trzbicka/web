@@ -200,18 +200,18 @@
     }
   }
 
-  // ---------- Kroky: čárky se nakreslí, až na ně člověk dojede ----------
-  var kroky = document.getElementById('kroky');
-  if (kroky) {
-    if ('IntersectionObserver' in window) {
-      var hk = new IntersectionObserver(function (z) {
-        if (!z[0].isIntersecting) return;
-        hk.disconnect();
-        kroky.classList.add('kresli');
-      }, { threshold: 0.5 });
-      hk.observe(kroky);
-    } else kroky.classList.add('kresli');
-  }
+  // ---------- Ručně kreslené prvky: nakreslí se, až na ně člověk dojede ----------
+  var kresby = document.querySelectorAll('[data-kresli]');
+  if ('IntersectionObserver' in window) {
+    var hk = new IntersectionObserver(function (zaznamy) {
+      zaznamy.forEach(function (z) {
+        if (!z.isIntersecting) return;
+        hk.unobserve(z.target);
+        z.target.classList.add('kresli');
+      });
+    }, { threshold: 0.5 });
+    kresby.forEach(function (k) { hk.observe(k); });
+  } else kresby.forEach(function (k) { k.classList.add('kresli'); });
 
   // ---------- Galerie ----------
   var pas = document.getElementById('pas');

@@ -237,6 +237,14 @@ h3 { font: 700 24px/1.2 'Bricolage', sans-serif; letter-spacing: -0.01em; margin
 .carky { display: block; height: 64px; margin-bottom: 14px; }
 .carky svg { display: block; height: 100%; width: auto; overflow: visible; }
 .carky path { fill: none; stroke: var(--green); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; }
+/* Ručně kreslené šipky mezi kroky, jen když stojí vedle sebe */
+.kroky li { position: relative; }
+.sipka-krok { position: absolute; top: 14px; right: -26px; width: 84px; height: 38px; overflow: visible; }
+.sipka-krok path { fill: none; stroke: var(--ink2); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+/* Žluté podtržení data, stejná žlutá jako přeškrtnutí ve znaku */
+.datum { display: inline-block; position: relative; }
+.podtrzeni { position: absolute; left: 2%; right: 0; bottom: -12px; width: 96%; height: 16px; overflow: visible; }
+.podtrzeni path { fill: none; stroke: var(--tally); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; vector-effect: non-scaling-stroke; }
 .kroky p, .dva p { margin: 0; color: var(--ink2); }
 .dva { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
 .seznam { margin: 0; padding: 0; list-style: none; }
@@ -246,7 +254,7 @@ h3 { font: 700 24px/1.2 'Bricolage', sans-serif; letter-spacing: -0.01em; margin
   content: ''; position: absolute; left: 2px; top: 22px; width: 18px; height: 10px;
   border-left: 3px solid var(--green); border-bottom: 3px solid var(--green); transform: rotate(-45deg);
 }
-.datum { font: 800 clamp(56px, 9vw, 112px)/0.9 'Bricolage', sans-serif; letter-spacing: -0.04em; color: var(--green); margin: 0 0 18px; }
+.datum { font: 800 clamp(56px, 9vw, 112px)/0.9 'Bricolage', sans-serif; letter-spacing: -0.04em; color: var(--green); margin: 0 0 34px; }
 .dva p.odpocet { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; background: var(--white); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; color: var(--ink); font-weight: 700; }
 .odpocet[hidden] { display: none !important; }
 .odpocet b { font: 800 26px/1 'Bricolage', sans-serif; color: var(--green); font-variant-numeric: tabular-nums; }
@@ -374,8 +382,10 @@ footer .jmeno { font: 700 22px/1.2 'Bricolage', sans-serif; color: var(--white);
   @keyframes vstup { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes telefon { from { opacity: 0; transform: translateY(48px) rotate(3deg); } to { opacity: 1; transform: none; } }
 
-  .js .carky path { stroke-dashoffset: 1; }
-  .js .kroky.kresli .carky path { animation: carka 420ms cubic-bezier(.55, 0, .25, 1) forwards; animation-delay: calc(var(--i) * 170ms + 100ms); }
+  .js [data-kresli] path { stroke-dashoffset: 1; }
+  .js .kresli path { animation: carka 420ms cubic-bezier(.55, 0, .25, 1) forwards; animation-delay: calc(var(--i) * 170ms + 100ms); }
+  .js .kresli .sipka-krok path { animation-duration: 520ms; }
+  .js .kresli .podtrzeni path { animation-duration: 620ms; animation-delay: 250ms; }
   @keyframes carka { to { stroke-dashoffset: 0; } }
 
   .tf-odeslat.vyzva-k-odeslani { animation: tep 1.6s ease-out 2; }
@@ -416,6 +426,7 @@ footer .jmeno { font: 700 22px/1.2 'Bricolage', sans-serif; color: var(--white);
   .uvod-telefon { max-width: 340px; }
   .kroky, .dva, footer .wrap { grid-template-columns: 1fr; gap: 28px; }
   .carky { height: 54px; }
+  .sipka-krok { display: none; }
   section.cast { padding: 56px 0; }
   .jen-siroke { display: none; }
 }
