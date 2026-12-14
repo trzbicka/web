@@ -16,6 +16,7 @@
 <link rel="preload" href="/fonty/BricolageGrotesque_800ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonty/AtkinsonHyperlegibleNext_400Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styl.css">
+<script>document.documentElement.classList.add('js')</script>
 <script src="/ukazka.js" defer></script>
 </head>
 <body>
@@ -46,7 +47,11 @@
         </a>
         <a class="btn vedlejsi" href="mailto:support@trzbicka.cz?subject=Tr%C5%BEbi%C4%8Dka%3A%20chci%20ostrou%20verzi">Chci ostrou verzi</a>
       </div>
-      <p class="pozn">Ukázková verze je zdarma a nic neeviduje. Vyzkoušíte si ji nanečisto.</p>
+      <ul class="duvera">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Připraveno na EET 2.0 od 1. 1. 2027</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></svg>Bez účtu, tržby zůstávají v telefonu</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ukázková verze zdarma, nic neeviduje</li>
+      </ul>
     </div>
 
     <figure class="uvod-telefon">
@@ -121,10 +126,10 @@
   <section class="cast">
     <div class="wrap">
       <h2>Celý den na tři klepnutí</h2>
-      <ol class="kroky">
-        <li><h3>Napíšete částku</h3><p>Kolik vám zákazník zaplatil. Velká čísla, žádné formuláře.</p></li>
-        <li><h3>Klepnete na Odeslat</h3><p>Telefon tržbu podepíše a pošle finanční správě. Bez signálu počká a pošle ji sám později.</p></li>
-        <li><h3>Večer pošlete report</h3><p>Denní přehled jako PDF. Pošlete ho účetní nebo si ho vytisknete.</p></li>
+      <ol class="kroky" id="kroky">
+        <li><span class="carky" aria-hidden="true"><svg viewBox="0 0 28 64" width="28" height="64"><path pathLength="1" style="--i:0" d="M12 8L16 56"/></svg></span><h3>Napíšete částku</h3><p>Kolik vám zákazník zaplatil. Velká čísla, žádné formuláře.</p></li>
+        <li><span class="carky" aria-hidden="true"><svg viewBox="0 0 46 64" width="46" height="64"><path pathLength="1" style="--i:1" d="M12 8L16 56"/><path pathLength="1" style="--i:2" d="M33 8L31 56"/></svg></span><h3>Klepnete na Odeslat</h3><p>Telefon tržbu podepíše a pošle finanční správě. Bez signálu počká a pošle ji sám později.</p></li>
+        <li><span class="carky" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><path pathLength="1" style="--i:3" d="M12 8L16 56"/><path pathLength="1" style="--i:4" d="M33 8L31 56"/><path pathLength="1" style="--i:5" d="M49 8L52 56"/></svg></span><h3>Večer pošlete report</h3><p>Denní přehled jako PDF. Pošlete ho účetní nebo si ho vytisknete.</p></li>
       </ol>
     </div>
   </section>
@@ -241,9 +246,20 @@
         <p style="margin-top:14px"><a href="/soukromi/">Jak zacházíme s údaji</a></p>
       </div>
     </div>
+    <div class="wrap">
+      <div class="autor">
+        <div class="autor-znak" aria-hidden="true">MO</div>
+        <div>
+          <h3>Kdo za Tržbičkou stojí</h3>
+          <p>Maxmilián Ottomanský, živnostník z Prahy. Aplikaci vyvíjí a podporuje sám a na e-maily odpovídá osobně.</p>
+          <p class="autor-udaje">IČO 10864946, <a href="https://ares.gov.cz/ekonomicke-subjekty?ico=10864946" rel="noopener">ověřit v registru ARES</a>. Napište na <a href="mailto:support@trzbicka.cz">support@trzbicka.cz</a>.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="zaver">
+    <svg class="zaver-znak" viewBox="0 0 48 48" aria-hidden="true"><path d="M14.5 12.5v23M21 12.5v23M27.5 12.5v23M34 12.5v23" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><path d="M9.5 32L38.5 16" stroke="#F2B630" stroke-opacity="0.5" stroke-width="4.6" stroke-linecap="round"/></svg>
     <div class="wrap">
       <h2>Zkuste si ji v klidu doma</h2>
       <p>Ukázková verze je zdarma. Když vám sedne, napište nám a pošleme vám ostrou.</p>

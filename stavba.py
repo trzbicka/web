@@ -9,6 +9,7 @@ Spuštění: python stavba.py            (jen vydané články)
 """
 
 import datetime as dt
+import hashlib
 import html
 import json
 import re
@@ -183,6 +184,16 @@ def postav(vse=False):
     xml.append('</urlset>')
     (VYSTUP / 'sitemap.xml').write_text('\n'.join(xml) + '\n', encoding='utf-8')
     (VYSTUP / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {WEB}/sitemap.xml\n', encoding='utf-8')
+
+    # Styl a skript dostanou v odkazu otisk obsahu, aby prohlížeče po změně nebraly starou verzi
+    otisky = {}
+    for soubor in ('styl.css', 'ukazka.js'):
+        otisky[soubor] = hashlib.sha256((KOREN / soubor).read_bytes()).hexdigest()[:10]
+    for h in VYSTUP.rglob('*.html'):
+        text = h.read_text(encoding='utf-8')
+        for soubor, otisk in otisky.items():
+            text = text.replace(f'"/{soubor}"', f'"/{soubor}?v={otisk}"')
+        h.write_text(text, encoding='utf-8')
 
     print(f'Hotovo, vydané články: {len(clanky)} ({den.isoformat()}).')
 

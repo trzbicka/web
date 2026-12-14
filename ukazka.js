@@ -121,6 +121,7 @@
       var n = parseInt(castka || '0', 10);
       if (!n || zivy.classList.contains('posila')) return;
       zivy.classList.add('posila');
+      odeslat.classList.remove('vyzva-k-odeslani');
       var rychle = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       setTimeout(function () {
         zivy.classList.remove('posila');
@@ -167,6 +168,49 @@
 
     vykresliCastku();
     vykresliPrehled(false);
+
+    // Když si návštěvník ukázky nevšímá, telefon sám napíše částku a ukáže na Odeslat.
+    // Jen jednou, jen když je ukázka vidět a jen bez omezeného pohybu.
+    var sahl = false;
+    ['pointerdown', 'keydown'].forEach(function (u) { zivy.addEventListener(u, function () { sahl = true; }, { once: true }); });
+    var predved = function () {
+      var cifry = ['1', '2', '5', '0'];
+      var i = 0;
+      var dalsi = function () {
+        if (sahl || obrPlatba.hidden) return;
+        if (i < cifry.length) {
+          var tl = zivy.querySelector('[data-k="' + cifry[i] + '"]');
+          tl.classList.add('stisk');
+          setTimeout(function () { tl.classList.remove('stisk'); }, 110);
+          klavesa(cifry[i++]);
+          setTimeout(dalsi, 260);
+        } else {
+          odeslat.classList.add('vyzva-k-odeslani');
+        }
+      };
+      dalsi();
+    };
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      var hlidac = new IntersectionObserver(function (z) {
+        if (!z[0].isIntersecting) return;
+        hlidac.disconnect();
+        setTimeout(function () { if (!sahl && castka === '') predved(); }, 1400);
+      }, { threshold: 0.35 });
+      hlidac.observe(zivy);
+    }
+  }
+
+  // ---------- Kroky: čárky se nakreslí, až na ně člověk dojede ----------
+  var kroky = document.getElementById('kroky');
+  if (kroky) {
+    if ('IntersectionObserver' in window) {
+      var hk = new IntersectionObserver(function (z) {
+        if (!z[0].isIntersecting) return;
+        hk.disconnect();
+        kroky.classList.add('kresli');
+      }, { threshold: 0.5 });
+      hk.observe(kroky);
+    } else kroky.classList.add('kresli');
   }
 
   // ---------- Galerie ----------
