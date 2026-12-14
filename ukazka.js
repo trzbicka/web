@@ -225,6 +225,7 @@
       var max = pas.scrollWidth - pas.clientWidth - 2;
       sipky[0].disabled = pas.scrollLeft <= 2;
       sipky[1].disabled = pas.scrollLeft >= max;
+      pas.classList.toggle('na-konci', pas.scrollLeft >= max);
     };
     sipky.forEach(function (s) {
       s.addEventListener('click', function () {
