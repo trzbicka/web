@@ -29,7 +29,7 @@
     var minuta = 14 * 60 + 5;
     var platby = [
       { cas: '08:03', kolik: 350 },
-      { cas: '09:12', kolik: 2150, pozn: 'faktura 2027014' },
+      { cas: '09:12', kolik: 2150, karta: true },
       { cas: '11:40', kolik: 650 }
     ];
 
@@ -53,11 +53,11 @@
         napoveda.classList.remove('ok');
       } else {
         napoveda.textContent = zpusob === 'karta'
-          ? 'Zákazník zaplatil kartou ' + kc(n) + '.'
+          ? 'Zákazník zaplatil kartou nebo QR ' + kc(n) + '.'
           : 'Vybral jsem hotově ' + kc(n) + '.';
         napoveda.classList.add('ok');
       }
-      stitekEl.textContent = zpusob === 'karta' ? 'Platba kartou' : 'Hotovost od zákazníka';
+      stitekEl.textContent = zpusob === 'karta' ? 'Platba kartou nebo QR' : 'Hotovost od zákazníka';
     };
 
     var vykresliPrehled = function (nova) {
@@ -73,12 +73,12 @@
         li.querySelector('.cas').textContent = p.cas;
         var k = li.querySelector('.kolik');
         k.textContent = kc(p.kolik);
-        var pozn = p.karta ? 'kartou' : p.pozn;
+        var pozn = p.karta ? 'kartou / QR' : p.pozn;
         if (pozn) { var s = document.createElement('small'); s.textContent = pozn; k.appendChild(s); }
         radkyEl.appendChild(li);
       }
       celkemEl.textContent = kc(soucet);
-      pocetEl.textContent = trzby(platby.length) + (kartou ? ', kartou ' + kc(kartou) : '');
+      pocetEl.textContent = trzby(platby.length);
       var rr = el('tf-r-radky');
       rr.innerHTML = '';
       platby.forEach(function (p) {
@@ -87,14 +87,14 @@
         li.querySelector('.cas').textContent = p.cas;
         var k = li.querySelector('.kolik');
         k.textContent = kc(p.kolik);
-        var pozn = p.karta ? 'kartou' : p.pozn;
+        var pozn = p.karta ? 'kartou / QR' : p.pozn;
         if (pozn) { var s = document.createElement('small'); s.textContent = pozn; k.appendChild(s); }
         rr.appendChild(li);
       });
       el('tf-r-celkem').textContent = kc(soucet);
       el('tf-r-pocet').textContent = trzby(platby.length);
       var kasa = el('tf-kasa');
-      kasa.innerHTML = 'V kase má být <b></b>.' + (kartou ? ' Kartou přišlo <b></b>.' : '');
+      kasa.innerHTML = 'V kase má být <b></b>.' + (kartou ? ' Kartou a QR přišlo <b></b>.' : '');
       var bb = kasa.querySelectorAll('b');
       bb[0].textContent = kc(soucet - kartou);
       if (bb[1]) bb[1].textContent = kc(kartou);

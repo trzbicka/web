@@ -29,6 +29,7 @@
     </a>
     <nav aria-label="Hlavní">
       <a class="jen-siroke" href="#obrazovky">Jak vypadá</a>
+      <a class="jen-siroke" href="#cena">Cena</a>
       <a href="/blog/">Návody</a>
       <a class="nav-stahnout" href="https://github.com/trzbicka/trzbicka-demo/releases/latest/download/Trzbicka-Demo.apk">Stáhnout</a>
     </nav>
@@ -66,7 +67,7 @@
           </div>
           <div class="tf-zpusob" role="radiogroup" aria-label="Způsob platby">
             <button type="button" role="radio" aria-checked="true" data-zpusob="hotove"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>Hotově</button>
-            <button type="button" role="radio" aria-checked="false" data-zpusob="karta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>Kartou</button>
+            <button type="button" role="radio" aria-checked="false" data-zpusob="karta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>Kartou, QR</button>
           </div>
           <div class="tf-stitek" id="tf-stitek">Hotovost od zákazníka</div>
           <div class="tf-castka" id="tf-castka"><span id="tf-cislo">0</span><span class="tf-kc">Kč</span></div>
@@ -147,12 +148,12 @@
     </div>
     <ol class="pas" id="pas" tabindex="0" aria-label="Obrazovky aplikace, posouvejte do strany">
       <li>
-        <div class="telefon"><img src="/snimky/otazky.webp" width="540" height="1110" loading="lazy" alt="Obrazovka s otázkou Jak vám zákazníci platí? a volbami Jen hotově nebo Hotově i kartou."></div>
-        <h3>Na začátku dvě otázky</h3>
-        <p>Jestli berete karty a jestli vystavujete faktury. Co nepotřebujete, to neuvidíte.</p>
+        <div class="telefon"><img src="/snimky/otazky.webp" width="540" height="1110" loading="lazy" alt="Obrazovka s otázkou Jak vám zákazníci platí? a volbami Jen hotově nebo Hotově, kartou i QR."></div>
+        <h3>Na začátku jedna otázka</h3>
+        <p>Jestli berete jen hotovost, nebo i kartu a QR. Co nepotřebujete, to neuvidíte.</p>
       </li>
       <li>
-        <div class="telefon"><img src="/snimky/platba.webp" width="540" height="1110" loading="lazy" alt="Obrazovka Nová platba s částkou 1 200 Kč, volbou Kartou, velkou číselnou klávesnicí a tlačítkem Odeslat."></div>
+        <div class="telefon"><img src="/snimky/platba.webp" width="540" height="1110" loading="lazy" alt="Obrazovka Nová platba s částkou 1 200 Kč, volbou Kartou, QR, velkou číselnou klávesnicí a tlačítkem Odeslat."></div>
         <h3>Nová platba</h3>
         <p>Částka přes celou obrazovku a tlačítka, která se dobře trefují i palcem.</p>
       </li>
@@ -162,14 +163,14 @@
         <p>Kolik jste dnes vybrali a jestli je všechno odeslané. Jedním pohledem.</p>
       </li>
       <li>
-        <div class="telefon"><img src="/snimky/report.webp" width="540" height="1110" loading="lazy" alt="Denní report: celkem 4 350 Kč, v kase má být 3 150 Kč, kartou přišlo 1 200 Kč, tlačítka Poslat jako PDF a Vytisknout."></div>
+        <div class="telefon"><img src="/snimky/report.webp" width="540" height="1110" loading="lazy" alt="Denní report: celkem 4 350 Kč, v kase má být 3 150 Kč, kartou a QR přišlo 1 200 Kč, tlačítka Poslat jako PDF a Vytisknout."></div>
         <h3>Denní report</h3>
-        <p>Kolik má být v kase a kolik přišlo kartou. Účetní ho dostane jako PDF.</p>
+        <p>Kolik má být v kase a kolik přišlo kartou a QR. Účetní ho dostane jako PDF.</p>
       </li>
       <li>
-        <div class="telefon"><img src="/snimky/nastaveni.webp" width="540" height="1110" loading="lazy" alt="Nastavení s údaji certifikátu a přepínači Platby kartou a Faktury."></div>
+        <div class="telefon"><img src="/snimky/nastaveni.webp" width="540" height="1110" loading="lazy" alt="Nastavení s údaji certifikátu a přepínačem Platby kartou a QR."></div>
         <h3>Nastavení</h3>
-        <p>Karty a faktury zapnete jedním přepínačem. Než nahrajete certifikát, zkoušíte nanečisto.</p>
+        <p>Platby kartou a QR zapnete jedním přepínačem. Než nahrajete certifikát, zkoušíte nanečisto.</p>
       </li>
     </ol>
   </section>
@@ -179,7 +180,7 @@
       <div>
         <p class="datum" data-kresli>1. 1. 2027<svg class="podtrzeni" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" style="--i:0" d="M3 13C70 6 160 3 297 9"/></svg></p>
         <h2>Evidence tržeb se vrací</h2>
-        <p>Od nového roku se tržby v hotovosti a kartou na místě znovu hlásí finanční správě. Tržbička je postavená přesně na novou EET 2.0.</p>
+        <p>Od nového roku se tržby v hotovosti, kartou i QR kódem na místě znovu hlásí finanční správě. Tržbička je postavená přesně na novou EET 2.0.</p>
         <p class="odpocet" id="odpocet" hidden></p>
       </div>
       <div>
@@ -204,6 +205,35 @@
   </div>
 </section>
 
+  <section class="cast" id="cena">
+    <div class="wrap dva">
+      <div>
+        <h2>Kolik to stojí</h2>
+        <p>Ukázková verze je zdarma napořád. Za ostrou verzi, která tržby opravdu hlásí, platíte jednou z těchto možností. Cena platí pro jedno EIČ a až tři telefony.</p>
+      </div>
+      <div>
+        <ul class="cenik">
+          <li>
+            <span class="cenik-nazev">Na rok</span>
+            <span class="cenik-cena">990 Kč</span>
+            <span class="cenik-pozn">Vyjde na 83 Kč měsíčně. Nejvýhodnější pro většinu lidí.</span>
+          </li>
+          <li>
+            <span class="cenik-nazev">Napořád</span>
+            <span class="cenik-cena">2 490 Kč</span>
+            <span class="cenik-pozn">Zaplatíte jednou, aktualizace jsou v ceně.</span>
+          </li>
+          <li>
+            <span class="cenik-nazev">Na měsíc</span>
+            <span class="cenik-cena">99 Kč</span>
+            <span class="cenik-pozn">Když si nejste jistí, jak dlouho budete evidovat.</span>
+          </li>
+        </ul>
+        <p class="cenik-pod">Ceny jsou konečné. <a href="mailto:support@trzbicka.cz?subject=Tr%C5%BEbi%C4%8Dka%3A%20chci%20ostrou%20verzi">Napište nám</a> a pošleme vám licenční kód.</p>
+      </div>
+    </div>
+  </section>
+
 <section class="cast" id="otazky">
     <div class="wrap dva">
       <h2>Časté otázky</h2>
@@ -221,8 +251,16 @@
           <p>Tržbu si telefon uloží a pošle ji sám, jakmile se připojí. V přehledu vidíte, co už odešlo a co čeká.</p>
         </details>
         <details>
-          <summary>Zákazníci mi platí i kartou. Jde to?</summary>
-          <p>Ano. Platby kartou na místě se hlásí stejně jako hotovost. U platby jen klepnete na Kartou a večer v reportu uvidíte, kolik má být v kase a kolik přišlo kartou.</p>
+          <summary>Zákazníci mi platí kartou nebo QR kódem. Jde to?</summary>
+          <p>Ano. Platby kartou i QR kódem na místě se hlásí stejně jako hotovost. U platby jen klepnete na Kartou, QR a večer v reportu uvidíte, kolik má být v kase.</p>
+        </details>
+        <details>
+          <summary>Hlásí se i platby převodem na účet?</summary>
+          <p>Když zákazník zaplatí na místě, třeba naskenuje váš QR kód, ano, stejně jako hotovost. Když vám pošle peníze na dálku, například zaplatí fakturu z domova, do EET se to nehlásí.</p>
+        </details>
+        <details>
+          <summary>Kolik stojí ostrá verze?</summary>
+          <p>990 Kč na rok, 2 490 Kč napořád, nebo 99 Kč na měsíc. Ukázková verze je zdarma. <a href="#cena">Ceník</a></p>
         </details>
         <details>
           <summary>Kde vezmu certifikát?</summary>
@@ -246,7 +284,7 @@
         <h2>Vaše tržby zůstávají ve vašem telefonu</h2>
       </div>
       <div>
-        <p>Tržbička nemá žádný vlastní server ani účty. Tržby, certifikát a nastavení jsou jen v telefonu a tržby jdou rovnou finanční správě. Nic nesledujeme a nezobrazujeme reklamy.</p>
+        <p>Tržbička nemá žádné účty. Tržby, certifikát a nastavení jsou jen v telefonu a tržby jdou rovnou finanční správě. Náš server jen jednou ověří licenční kód a tržby nikdy nevidí. Nic nesledujeme a nezobrazujeme reklamy.</p>
         <p style="margin-top:14px"><a href="/soukromi/">Jak zacházíme s údaji</a></p>
       </div>
     </div>
