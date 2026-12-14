@@ -5,25 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tržbička: evidence tržeb EET 2.0 v telefonu</title>
 <meta name="description" content="Napíšete částku, klepnete na Odeslat a telefon tržbu sám nahlásí finanční správě. Pro živnostníky, bez účtu a bez pokladny.">
-<meta name="theme-color" content="#0F6B4F">
+<meta name="theme-color" content="#F3F5F0">
+<meta property="og:title" content="Tržbička: evidence tržeb v telefonu">
+<meta property="og:description" content="Napíšete částku, klepnete na Odeslat a telefon tržbu sám nahlásí finanční správě.">
+<meta property="og:image" content="https://trzbicka.cz/snimky/nahled.png">
+<meta property="og:url" content="https://trzbicka.cz/">
+<meta property="og:locale" content="cs_CZ">
 <link rel="icon" href="/favicon.png">
 <link rel="preload" href="/fonty/BricolageGrotesque_800ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonty/AtkinsonHyperlegibleNext_400Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styl.css">
+<script src="/ukazka.js" defer></script>
 </head>
 <body>
 
-<header class="wrap top">
-  <a class="znacka" href="/" aria-label="Tržbička, úvodní stránka">
-    <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0F6B4F"/><path d="M14.5 12.5v23M21 12.5v23M27.5 12.5v23M34 12.5v23" stroke="#F3F5F0" stroke-width="4.4" stroke-linecap="round"/><path d="M9.5 32L38.5 16" stroke="#F2B630" stroke-width="4.6" stroke-linecap="round"/></svg>
-    <span>Tržbička</span>
-  </a>
-  <nav><a href="/soukromi/">Ochrana soukromí</a></nav>
+<header class="hlava">
+  <div class="wrap top">
+    <a class="znacka" href="/" aria-label="Tržbička, úvodní stránka">
+      <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0F6B4F"/><path d="M14.5 12.5v23M21 12.5v23M27.5 12.5v23M34 12.5v23" stroke="#F3F5F0" stroke-width="4.4" stroke-linecap="round"/><path d="M9.5 32L38.5 16" stroke="#F2B630" stroke-width="4.6" stroke-linecap="round"/></svg>
+      <span>Tržbička</span>
+    </a>
+    <nav aria-label="Hlavní">
+      <a class="jen-siroke" href="#obrazovky">Jak vypadá</a>
+      <a class="jen-siroke" href="#otazky">Časté otázky</a>
+      <a class="nav-stahnout" href="https://github.com/trzbicka/trzbicka-demo/releases/latest/download/Predano-Demo.apk">Stáhnout</a>
+    </nav>
+  </div>
 </header>
 
 <main>
   <div class="wrap uvod">
-    <div>
-      <h1>Hotovost zapíšete. Telefon ji nahlásí.</h1>
+    <div class="uvod-text">
+      <h1>Hotovost zapíšete. Telefon ji&nbsp;nahlásí.</h1>
       <p class="sub">Evidence tržeb EET 2.0 v telefonu s Androidem. Napíšete částku, klepnete na <b>Odeslat</b> a večer máte denní report pro účetní.</p>
       <div class="tlacitka">
         <a class="btn hlavni" href="https://github.com/trzbicka/trzbicka-demo/releases/latest/download/Predano-Demo.apk">
@@ -35,19 +48,73 @@
       <p class="pozn">Ukázková verze je zdarma a nic neeviduje. Vyzkoušíte si ji nanečisto.</p>
     </div>
 
-    <div class="tiskopis" role="img" aria-label="Ukázka aplikace: dnes vybráno 4 350 Kč ve čtyřech tržbách, všechny odeslané finanční správě.">
-      <div class="obalka">
-        <div class="l">Dnes vybráno</div>
-        <div class="v">4 350 Kč</div>
-        <div class="f"><span>4 tržby</span><span>Vše odesláno</span></div>
+    <figure class="uvod-telefon">
+      <div class="telefon zivy" id="zivy" role="group" aria-label="Vyzkoušejte si aplikaci přímo tady na webu">
+        <div class="tf-lista" aria-hidden="true"><span id="tf-hodiny">14:05</span><span class="tf-baterie"></span></div>
+
+        <!-- Obrazovka 1: nová platba -->
+        <section class="tf-obr tf-platba" id="tf-platba" aria-label="Nová platba">
+          <div class="tf-hlavicka">
+            <button type="button" class="tf-mala" data-akce="zrusit"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>Zrušit</button>
+            <span class="tf-nadpis">Nová platba</span>
+          </div>
+          <div class="tf-zpusob" role="radiogroup" aria-label="Způsob platby">
+            <button type="button" role="radio" aria-checked="true" data-zpusob="hotove"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>Hotově</button>
+            <button type="button" role="radio" aria-checked="false" data-zpusob="karta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>Kartou</button>
+          </div>
+          <div class="tf-stitek" id="tf-stitek">Hotovost od zákazníka</div>
+          <div class="tf-castka" id="tf-castka"><span id="tf-cislo">0</span><span class="tf-kc">Kč</span></div>
+          <div class="tf-cara"></div>
+          <div class="tf-klavesnice">
+            <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+            <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+            <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+            <button type="button" data-k="C" class="tf-smaz-vse">Smazat vše</button>
+            <button type="button" data-k="0">0</button>
+            <button type="button" data-k="B" class="tf-smaz" aria-label="Smazat číslici"><svg width="22" height="17" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h15v16H8L2 10z"/><path d="M12.5 6.5l7 7M19.5 6.5l-7 7" stroke-linecap="round"/></svg><span>Smazat číslici</span></button>
+          </div>
+          <p class="tf-napoveda" id="tf-napoveda" aria-live="polite">Napište částku, kterou jste vybrali.</p>
+          <button type="button" class="tf-odeslat" id="tf-odeslat" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.5l7.5 3L13.5 21z"/><path d="M10.5 13.5L21 3" stroke-linecap="round"/></svg>Odeslat</button>
+          <div class="tf-odesilam" aria-hidden="true"><span class="tf-kolecko"></span>Posílám finanční správě</div>
+        </section>
+
+        <!-- Obrazovka 2: přehled dne -->
+        <section class="tf-obr tf-prehled" id="tf-prehled" aria-label="Přehled dne" hidden>
+          <div class="tf-logo"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0F6B4F"/><path d="M14.5 12.5v23M21 12.5v23M27.5 12.5v23M34 12.5v23" stroke="#F3F5F0" stroke-width="4.4" stroke-linecap="round"/><path d="M9.5 32L38.5 16" stroke="#F2B630" stroke-width="4.6" stroke-linecap="round"/></svg>Tržbička</div>
+          <div class="tf-den" id="tf-den">Dnes</div>
+          <div class="tf-obalka">
+            <div class="l">Dnes vybráno</div>
+            <div class="v" id="tf-celkem">0 Kč</div>
+            <div class="f"><span id="tf-pocet"></span><span class="tf-ok">Vše odesláno</span></div>
+          </div>
+          <button type="button" class="tf-nova" data-akce="nova"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>Nová platba</button>
+          <div class="tf-podnadpis">Dnešní platby</div>
+          <ol class="tf-radky" id="tf-radky"></ol>
+          <button type="button" class="tf-report-tl" data-akce="report"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9.5 11h6M9.5 15h6" stroke-linecap="round"/></svg>Denní report</button>
+        </section>
+
+        <!-- Obrazovka 3: denní report -->
+        <section class="tf-obr tf-report" id="tf-report" aria-label="Denní report" hidden>
+          <div class="tf-hlavicka">
+            <button type="button" class="tf-mala" data-akce="zpet"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Zpět</button>
+            <span class="tf-nadpis">Denní report</span>
+          </div>
+          <div class="tf-obalka">
+            <div class="l">Dnes vybráno celkem</div>
+            <div class="v" id="tf-r-celkem">0 Kč</div>
+            <div class="f"><span id="tf-r-pocet"></span></div>
+          </div>
+          <p class="tf-kasa" id="tf-kasa"></p>
+          <div class="tf-vse">Vše odesláno finanční správě</div>
+          <ol class="tf-radky tf-r-radky" id="tf-r-radky"></ol>
+          <p class="tf-pdf">Report pošlete účetní jako PDF nebo ho vytisknete.</p>
+        </section>
       </div>
-      <ol class="radky" reversed>
-        <li class="nova"><span class="cas">14:05</span><span class="castka">1 200 Kč<small>kartou</small></span><span class="stitek">✓ Odesláno</span></li>
-        <li><span class="cas">11:40</span><span class="castka">650 Kč</span><span class="stitek">✓ Odesláno</span></li>
-        <li><span class="cas">09:12</span><span class="castka">2 150 Kč<small>faktura 2027014</small></span><span class="stitek">✓ Odesláno</span></li>
-        <li><span class="cas">08:03</span><span class="castka">350 Kč</span><span class="stitek">✓ Odesláno</span></li>
-      </ol>
-    </div>
+      <figcaption class="zkuste">
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 31C22 31 12 24 9 10M9 10l-3.5 7M9 10l7.5 2.5"/></svg>
+        <span><b>Vyzkoušejte si to.</b> Napište částku a klepněte na Odeslat. Nic se nikam neposílá.</span>
+      </figcaption>
+    </figure>
   </div>
 
   <section class="cast">
@@ -61,12 +128,53 @@
     </div>
   </section>
 
+  <section class="cast galerie" id="obrazovky" aria-labelledby="galerie-nadpis">
+    <div class="wrap galerie-hlava">
+      <div>
+        <h2 id="galerie-nadpis">Takhle vypadá v telefonu</h2>
+        <p class="galerie-sub">Skutečné obrazovky z aplikace. Posuňte si je do strany.</p>
+      </div>
+      <div class="sipky">
+        <button type="button" class="sipka" data-smer="-1" aria-label="Předchozí obrazovka" aria-controls="pas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="sipka" data-smer="1" aria-label="Další obrazovka" aria-controls="pas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ol class="pas" id="pas" tabindex="0" aria-label="Obrazovky aplikace, posouvejte do strany">
+      <li>
+        <div class="telefon"><img src="/snimky/otazky.webp" width="540" height="1110" loading="lazy" alt="Obrazovka s otázkou Jak vám zákazníci platí? a volbami Jen hotově nebo Hotově i kartou."></div>
+        <h3>Na začátku dvě otázky</h3>
+        <p>Jestli berete karty a jestli vystavujete faktury. Co nepotřebujete, to neuvidíte.</p>
+      </li>
+      <li>
+        <div class="telefon"><img src="/snimky/platba.webp" width="540" height="1110" loading="lazy" alt="Obrazovka Nová platba s částkou 1 200 Kč, volbou Kartou, velkou číselnou klávesnicí a tlačítkem Odeslat."></div>
+        <h3>Nová platba</h3>
+        <p>Částka přes celou obrazovku a tlačítka, která se dobře trefují i palcem.</p>
+      </li>
+      <li>
+        <div class="telefon"><img src="/snimky/prehled.webp" width="540" height="1110" loading="lazy" alt="Přehled dne: dnes vybráno 4 350 Kč ve čtyřech tržbách, všechny odeslané."></div>
+        <h3>Přehled dne</h3>
+        <p>Kolik jste dnes vybrali a jestli je všechno odeslané. Jedním pohledem.</p>
+      </li>
+      <li>
+        <div class="telefon"><img src="/snimky/report.webp" width="540" height="1110" loading="lazy" alt="Denní report: celkem 4 350 Kč, v kase má být 3 150 Kč, kartou přišlo 1 200 Kč, tlačítka Poslat jako PDF a Vytisknout."></div>
+        <h3>Denní report</h3>
+        <p>Kolik má být v kase a kolik přišlo kartou. Účetní ho dostane jako PDF.</p>
+      </li>
+      <li>
+        <div class="telefon"><img src="/snimky/nastaveni.webp" width="540" height="1110" loading="lazy" alt="Nastavení s údaji certifikátu a přepínači Platby kartou a Faktury."></div>
+        <h3>Nastavení</h3>
+        <p>Karty a faktury zapnete jedním přepínačem. Než nahrajete certifikát, zkoušíte nanečisto.</p>
+      </li>
+    </ol>
+  </section>
+
   <section class="cast">
     <div class="wrap dva">
       <div>
         <p class="datum">1. 1. 2027</p>
         <h2>Evidence tržeb se vrací</h2>
         <p>Od nového roku se tržby v hotovosti a kartou na místě znovu hlásí finanční správě. Tržbička je postavená přesně na novou EET 2.0.</p>
+        <p class="odpocet" id="odpocet" hidden></p>
       </div>
       <div>
         <h3>Co budete potřebovat</h3>
@@ -79,6 +187,38 @@
     </div>
   </section>
 
+  <section class="cast" id="otazky">
+    <div class="wrap dva">
+      <h2>Časté otázky</h2>
+      <div class="faq">
+        <details>
+          <summary>Potřebuju pokladnu nebo tiskárnu?</summary>
+          <p>Ne. Stačí telefon s Androidem a připojení k internetu. Denní report si můžete vytisknout, ale nemusíte.</p>
+        </details>
+        <details>
+          <summary>Co když zrovna nemám signál?</summary>
+          <p>Tržbu si telefon uloží a pošle ji sám, jakmile se připojí. V přehledu vidíte, co už odešlo a co čeká.</p>
+        </details>
+        <details>
+          <summary>Zákazníci mi platí i kartou. Jde to?</summary>
+          <p>Ano. Platby kartou na místě se hlásí stejně jako hotovost. U platby jen klepnete na Kartou a večer v reportu uvidíte, kolik má být v kase a kolik přišlo kartou.</p>
+        </details>
+        <details>
+          <summary>Kde vezmu certifikát?</summary>
+          <p>Na portálu MOJE daně finanční správy. Aplikace vás tím provede krok za krokem a certifikát pak nahrajete do telefonu.</p>
+        </details>
+        <details>
+          <summary>Funguje to na iPhonu?</summary>
+          <p>Zatím ne. Tržbička je jen pro telefony s Androidem.</p>
+        </details>
+        <details>
+          <summary>K čemu je ukázková verze?</summary>
+          <p>Vyzkoušíte si celý postup od první platby po denní report, než se rozhodnete. Je zdarma a nic finanční správě nehlásí.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section class="cast">
     <div class="wrap dva">
       <div>
@@ -87,6 +227,20 @@
       <div>
         <p>Tržbička nemá žádný vlastní server ani účty. Tržby, certifikát a nastavení jsou jen v telefonu a tržby jdou rovnou finanční správě. Nic nesledujeme a nezobrazujeme reklamy.</p>
         <p style="margin-top:14px"><a href="/soukromi/">Jak zacházíme s údaji</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="zaver">
+    <div class="wrap">
+      <h2>Zkuste si ji v klidu doma</h2>
+      <p>Ukázková verze je zdarma. Když vám sedne, napište nám a pošleme vám ostrou.</p>
+      <div class="tlacitka">
+        <a class="btn svetle" href="https://github.com/trzbicka/trzbicka-demo/releases/latest/download/Predano-Demo.apk">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+          Stáhnout ukázkovou verzi
+        </a>
+        <a class="btn obrys" href="mailto:support@trzbicka.cz?subject=Tr%C5%BEbi%C4%8Dka%3A%20chci%20ostrou%20verzi">Chci ostrou verzi</a>
       </div>
     </div>
   </section>
