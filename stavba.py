@@ -175,7 +175,7 @@ def postav(vse=False):
 
     # Mapa webu pro vyhledávače.
     posledni = max([c['upraveno'] for c in clanky], default=den)
-    adresy = [('/', posledni), ('/blog/', posledni), ('/soukromi/', dt.date(2026, 12, 14))]
+    adresy = [('/', posledni), ('/blog/', posledni), ('/soukromi/', dt.date(2026, 12, 20))]
     adresy += [(f'/blog/{c["slug"]}/', c['upraveno']) for c in clanky]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
