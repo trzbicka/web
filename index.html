@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tržbička: evidence tržeb EET 2.0 v telefonu</title>
-<meta name="description" content="Napíšete částku, klepnete na Odeslat a telefon tržbu sám nahlásí finanční správě. Pro živnostníky, bez účtu a bez pokladny.">
+<meta name="description" content="Napíšete částku, klepnete na Odeslat a telefon tržbu sám nahlásí finanční správě. Pro živnostníky, kteří pracují sami. Vyzkoušení zdarma, pak 799 Kč na rok.">
 <meta name="theme-color" content="#F3F5F0">
 <meta property="og:title" content="Tržbička: evidence tržeb v telefonu">
 <meta property="og:description" content="Napíšete částku, klepnete na Odeslat a telefon tržbu sám nahlásí finanční správě.">
@@ -40,19 +40,27 @@
 <main>
   <div class="wrap uvod">
     <div class="uvod-text">
-      <h1>Hotovost zapíšete. Telefon ji&nbsp;nahlásí.</h1>
-      <p class="sub">Evidence tržeb EET 2.0 v telefonu s Androidem. Napíšete částku, klepnete na <b>Odeslat</b> a večer máte denní report pro účetní.</p>
+      <h1>Napíšete částku. Telefon ji&nbsp;nahlásí.</h1>
+      <p class="sub">Evidence tržeb EET 2.0 pro živnostníky, kteří pracují sami. Zákazník zaplatí, vy napíšete částku, klepnete na <b>Odeslat</b> a můžete se věnovat dalšímu.</p>
       <div class="tlacitka">
         <a class="btn hlavni" href="https://github.com/trzbicka/aplikace/releases/latest/download/Trzbicka.apk">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
-          Stáhnout Tržbičku
+          Vyzkoušet zdarma
         </a>
-        <a class="btn vedlejsi" href="mailto:support@trzbicka.cz?subject=Tr%C5%BEbi%C4%8Dka%3A%20chci%20licenci">Koupit licenci</a>
+        <a class="btn vedlejsi" href="#video">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+          Video, půl minuty
+        </a>
+      </div>
+      <p class="pozn">Pro telefony s Androidem. Nanečisto zdarma, ostrá evidence stojí 799 Kč na rok.</p>
+      <div class="do-telefonu">
+        <img src="/snimky/qr.svg" width="104" height="104" alt="QR kód s adresou trzbicka.cz">
+        <p><b>Jste u počítače?</b> Namiřte na kód foťák v telefonu a stáhněte si Tržbičku rovnou tam.</p>
       </div>
       <ul class="duvera">
         <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Připraveno na EET 2.0 od 1. 1. 2027</li>
         <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></svg>Bez účtu, tržby zůstávají v telefonu</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vyzkoušení nanečisto zdarma</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Bez signálu tržbu uloží a pošle ji sám</li>
       </ul>
     </div>
 
@@ -125,9 +133,19 @@
     </figure>
   </div>
 
+  <section class="cast" id="video">
+    <div class="wrap">
+      <h2>Podívejte se, jak to chodí</h2>
+      <video class="film" controls playsinline preload="none" width="1920" height="1080" poster="/video/nahled.jpg" aria-label="Půlminutové video: zápis platby 650 Kč, odeslání finanční správě, večerní report">
+        <source src="/video/trzbicka.mp4" type="video/mp4">
+      </video>
+      <p class="film-pozn">Skutečné obrazovky z aplikace, zkušební tržby. Video nemá mluvené slovo.</p>
+    </div>
+  </section>
+
   <section class="cast">
     <div class="wrap">
-      <h2>Celý den na tři klepnutí</h2>
+      <h2>Tři kroky, víc toho není</h2>
       <ol class="kroky" id="kroky" data-kresli>
         <li><span class="carky" aria-hidden="true"><svg viewBox="0 0 28 64" width="28" height="64"><path pathLength="1" style="--i:0" d="M12 8L16 56"/></svg></span><h3>Napíšete částku</h3><p>Kolik vám zákazník zaplatil. Velká čísla, žádné formuláře.</p><svg class="sipka-krok" viewBox="0 0 90 40" aria-hidden="true"><path pathLength="1" style="--i:0.9" d="M4 30C24 8 56 4 80 17M80 17l-11-1.5M80 17l-4.5 9.5"/></svg></li>
         <li><span class="carky" aria-hidden="true"><svg viewBox="0 0 46 64" width="46" height="64"><path pathLength="1" style="--i:1" d="M12 8L16 56"/><path pathLength="1" style="--i:2" d="M33 8L31 56"/></svg></span><h3>Klepnete na Odeslat</h3><p>Telefon tržbu podepíše a pošle finanční správě. Bez signálu počká a pošle ji sám později.</p><svg class="sipka-krok" viewBox="0 0 90 40" aria-hidden="true"><path pathLength="1" style="--i:2.9" d="M4 30C24 8 56 4 80 17M80 17l-11-1.5M80 17l-4.5 9.5"/></svg></li>
@@ -169,7 +187,7 @@
         <p>Kolik má být v kase a kolik přišlo kartou a QR, za den i za celý měsíc. Účetní ho dostane jako PDF.</p>
       </li>
       <li>
-        <div class="telefon"><img src="/snimky/nastaveni.webp" width="540" height="1110" loading="lazy" alt="Nastavení: zkušební certifikát, evidenční jednotka, pokladna pojmenovaná Pokladna 1 a její vlastní řada čísel tržeb."></div>
+        <div class="telefon"><img src="/snimky/nastaveni.webp" width="540" height="1110" loading="lazy" alt="Nastavení: certifikát, evidenční jednotka, pokladna pojmenovaná Pokladna 1 s vlastní řadou čísel tržeb a licence aktivní do 23. 12. 2027."></div>
         <h3>Nastavení</h3>
         <p>Každý telefon si pojmenujete a má vlastní řadu čísel tržeb. Platby kartou a QR zapnete jedním přepínačem. Než nahrajete certifikát, zkoušíte nanečisto.</p>
       </li>
@@ -210,23 +228,52 @@
     <div class="wrap dva">
       <div>
         <h2>Kolik to stojí</h2>
-        <p>Vyzkoušet si Tržbičku nanečisto můžete zdarma a bez omezení. Za ostrou evidenci, která tržby opravdu hlásí, platíte licencí. Licence platí pro jedno EIČ a až tři telefony.</p>
+        <p>Nejdřív si ji vyzkoušejte. Nanečisto je zdarma, bez omezení a nikde nezadáváte kartu. Licenci potřebujete, až budete tržby hlásit doopravdy.</p>
+        <p style="margin-top:14px">Kdo začne evidovat povinně, může jednou uplatnit <b>slevu na dani až 5&nbsp;000&nbsp;Kč</b>. Má podmínky a v paušální dani ji většinou nevyužijete. <a href="/blog/sleva-na-dani-eet/">Kdo ji dostane</a></p>
       </div>
       <div>
         <ul class="cenik">
           <li>
             <span class="cenik-nazev">Na rok</span>
             <span class="cenik-cena">799 Kč</span>
-            <span class="cenik-pozn">Vyjde na 67 Kč měsíčně a proti měsíční licenci ušetříte 389 Kč za rok. Nejvýhodnější pro většinu lidí.</span>
+            <span class="cenik-pozn">Vyjde na 67&nbsp;Kč měsíčně. Když budete evidovat celý rok, je o 389&nbsp;Kč levnější než dvanáct měsíčních.</span>
+            <a class="cenik-koupit" href="mailto:support@trzbicka.cz?subject=Tr%C5%BEbi%C4%8Dka%3A%20licence%20na%20rok&amp;body=Dobr%C3%BD%20den%2C%0D%0A%0D%0Am%C3%A1m%20z%C3%A1jem%20o%20licenci%20Tr%C5%BEbi%C4%8Dky%20na%20rok%20za%20799%20K%C4%8D.%0D%0A%0D%0AJm%C3%A9no%3A%20%0D%0AEI%C4%8C%3A%20%0D%0A%0D%0AD%C4%9Bkuji">Napsat si o licenci na rok</a>
           </li>
           <li>
             <span class="cenik-nazev">Na měsíc</span>
             <span class="cenik-cena">99 Kč</span>
-            <span class="cenik-pozn">Bez závazku. Hodí se, když si nejste jistí, jak dlouho budete evidovat.</span>
+            <span class="cenik-pozn">Hodí se na sezónu nebo když si nejste jistí, jak dlouho budete evidovat.</span>
+            <a class="cenik-koupit" href="mailto:support@trzbicka.cz?subject=Tr%C5%BEbi%C4%8Dka%3A%20licence%20na%20m%C4%9Bs%C3%ADc&amp;body=Dobr%C3%BD%20den%2C%0D%0A%0D%0Am%C3%A1m%20z%C3%A1jem%20o%20licenci%20Tr%C5%BEbi%C4%8Dky%20na%20m%C4%9Bs%C3%ADc%20za%2099%20K%C4%8D.%0D%0A%0D%0AJm%C3%A9no%3A%20%0D%0AEI%C4%8C%3A%20%0D%0A%0D%0AD%C4%9Bkuji">Napsat si o licenci na měsíc</a>
           </li>
         </ul>
-        <p class="cenik-pod">V ceně jsou až tři telefony jedné firmy, každý s vlastní řadou čísel tržeb, a všechny aktualizace. Ceny jsou konečné. <a href="mailto:support@trzbicka.cz?subject=Tr%C5%BEbi%C4%8Dka%3A%20chci%20licenci">Napište nám</a> a pošleme vám licenční kód.</p>
+        <p class="cenik-pod">V ceně jsou až tři telefony jedné firmy a všechny aktualizace. Ceny jsou konečné. Licence se sama neobnovuje, takže vám nikdy nestrhneme další platbu.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="cast" id="pro-koho">
+    <div class="wrap">
+      <h2>Je Tržbička pro vás?</h2>
+      <div class="pro-koho">
+        <div>
+          <h3>Sedne vám, když</h3>
+          <ul class="seznam">
+            <li>pracujete sami a každá zakázka stojí jinak,</li>
+            <li>chcete jen napsat částku a mít hotovo,</li>
+            <li>býváte ve sklepě, na chatě nebo jinde bez signálu,</li>
+            <li>chcete večer vědět, kolik má být v kase.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Vyberte si něco jiného, když</h3>
+          <ul class="seznam jinam">
+            <li>nechcete platit nic a máte všude internet: stát má zdarma webovou aplikaci MOJE eet,</li>
+            <li>prodáváte hodně druhů zboží nebo máte zaměstnance: lepší bude pokladna,</li>
+            <li>máte iPhone: Tržbička je zatím jen pro Android.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="srovnani-odkaz"><a href="/blog/moje-eet-pokladna-nebo-aplikace/">Srovnání MOJE eet, pokladny a Tržbičky</a></p>
     </div>
   </section>
 
@@ -267,6 +314,10 @@
           <p>799 Kč na rok nebo 99 Kč na měsíc. Vyzkoušení nanečisto je zdarma. <a href="#cena">Ceník</a></p>
         </details>
         <details>
+          <summary>Co se stane, až licence skončí?</summary>
+          <p>Nic vám nestrhneme, licence se sama neobnovuje. Aplikace vás týden předem upozorní a dřívější platby v telefonu zůstanou. Když chcete evidovat dál, zadáte nový kód.</p>
+        </details>
+        <details>
           <summary>Kde vezmu certifikát?</summary>
           <p>Na portálu MOJE daně finanční správy. Aplikace vás tím provede krok za krokem a certifikát pak nahrajete do telefonu.</p>
         </details>
@@ -288,7 +339,7 @@
         <h2>Vaše tržby zůstávají ve vašem telefonu</h2>
       </div>
       <div>
-        <p>Tržbička nemá žádné účty. Tržby, certifikát a nastavení jsou jen v telefonu a tržby jdou rovnou finanční správě. Náš server jen jednou ověří licenční kód a tržby nikdy nevidí. Nic nesledujeme a nezobrazujeme reklamy.</p>
+        <p>Tržbička nemá žádné účty. Tržby, certifikát a nastavení jsou jen v telefonu a tržby jdou rovnou finanční správě. Náš server jen ověřuje, že licence platí, a tržby nikdy nevidí. Nic nesledujeme a nezobrazujeme reklamy.</p>
         <p style="margin-top:14px"><a href="/soukromi/">Jak zacházíme s údaji</a></p>
       </div>
     </div>
@@ -298,13 +349,13 @@
     <svg class="zaver-znak" viewBox="0 0 48 48" aria-hidden="true"><path d="M14.5 12.5v23M21 12.5v23M27.5 12.5v23M34 12.5v23" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><path d="M9.5 32L38.5 16" stroke="#F2B630" stroke-opacity="0.5" stroke-width="4.6" stroke-linecap="round"/></svg>
     <div class="wrap">
       <h2>Zkuste si ji v klidu doma</h2>
-      <p>Nanečisto je zdarma. Když vám sedne, napište nám a pošleme vám licenční kód i jako QR kód.</p>
+      <p>Nanečisto je zdarma a nic se neeviduje. Licenci řešte, až když vám sedne.</p>
       <div class="tlacitka">
         <a class="btn svetle" href="https://github.com/trzbicka/aplikace/releases/latest/download/Trzbicka.apk">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
-          Stáhnout Tržbičku
+          Vyzkoušet zdarma
         </a>
-        <a class="btn obrys" href="mailto:support@trzbicka.cz?subject=Tr%C5%BEbi%C4%8Dka%3A%20chci%20licenci">Koupit licenci</a>
+        <a class="btn obrys" href="#cena">Kolik to stojí</a>
       </div>
       <p class="zaver-pozn"><a href="#instalace">Jak aplikaci nainstalovat</a></p>
     </div>

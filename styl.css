@@ -378,6 +378,7 @@ footer .jmeno { font: 700 22px/1.2 'Bricolage', sans-serif; color: var(--white);
   .uvod-text > :nth-child(2) { animation-delay: 70ms; }
   .uvod-text > :nth-child(3) { animation-delay: 140ms; }
   .uvod-text > :nth-child(4) { animation-delay: 210ms; }
+  .uvod-text > :nth-child(n+5) { animation-delay: 280ms; }
   .uvod-telefon { animation: telefon 900ms cubic-bezier(.2, .8, .25, 1) 120ms both; }
   @keyframes vstup { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes telefon { from { opacity: 0; transform: translateY(48px) rotate(3deg); } to { opacity: 1; transform: none; } }
@@ -445,6 +446,9 @@ footer .jmeno { font: 700 22px/1.2 'Bricolage', sans-serif; color: var(--white);
   body { font-size: 18px; }
   .znacka span { font-size: 26px; }
   .znacka svg { width: 34px; height: 34px; }
+  .top { gap: 10px; }
+  .znacka { gap: 9px; }
+  .top nav { gap: 14px; }
   .btn { width: 100%; }
   .galerie-hlava { flex-direction: column; align-items: flex-start; }
   .sipky { display: none; }
@@ -457,3 +461,16 @@ footer .jmeno { font: 700 22px/1.2 'Bricolage', sans-serif; color: var(--white);
 /* Odkaz na návod k instalaci pod tlačítky na konci stránky */
 .zaver p.zaver-pozn { margin: 18px 0 0; font-size: 17px; }
 .zaver p.zaver-pozn a { color: inherit; text-underline-offset: 3px; }
+
+/* Video, QR kód do telefonu, pro koho to je */
+.film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; background: var(--green); }
+.film-pozn { margin: 14px 0 0; font-size: 16px; color: var(--ink2); }
+.do-telefonu { display: none; align-items: center; gap: 16px; margin-top: 24px; max-width: 27em; }
+.do-telefonu img { flex: none; border-radius: 10px; border: 1.5px solid var(--line); }
+.do-telefonu p { margin: 0; font-size: 17px; line-height: 1.45; color: var(--ink2); }
+@media (min-width: 900px) and (pointer: fine) { .do-telefonu { display: flex; } }
+.pro-koho { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.jinam li::before { width: 18px; height: 0; top: 28px; border-left: 0; border-bottom: 3px solid var(--ink2); transform: none; }
+.srovnani-odkaz { margin: 24px 0 0; }
+.cenik-koupit { display: inline-block; margin-top: 6px; padding: 8px 0; font-weight: 700; }
+@media (max-width: 800px) { .pro-koho { grid-template-columns: 1fr; gap: 36px; } }
