@@ -15,26 +15,54 @@
     linka();
   }
 
-  // ---------- Video: titulka s velkým tlačítkem, lišta až při přehrávání ----------
-  var film = document.getElementById('film');
-  if (film) {
-    var video = film.querySelector('video'), pustit = film.querySelector('.film-pustit');
-    var titulka = function () { video.controls = false; pustit.hidden = false; };
-    var prehraj = function () {
-      pustit.hidden = true;
-      video.controls = true;
-      video.focus({ preventScroll: true });
-      var p = video.play();
-      if (p) p.catch(function () {});
+  // ---------- Tři kroky: aplikace v telefonu běží, jen když je vidět, a svítí krok, který zrovna ukazuje ----------
+  var chod = document.getElementById('chod');
+  if (chod) {
+    var video = chod.querySelector('video'), stop = document.getElementById('chod-stop');
+    var kroky = Array.prototype.slice.call(chod.querySelectorAll('.kroky li'));
+    var zacatky = kroky.map(function (k) { return parseFloat(k.dataset.od); });
+    var chce = !window.matchMedia('(prefers-reduced-motion: reduce)').matches, vidno = false;
+    var ted = function () {
+      if (!chod.classList.contains('bezi')) return;
+      kroky.forEach(function (k, i) {
+        k.classList.toggle('ted', video.currentTime >= zacatky[i] && !(video.currentTime >= zacatky[i + 1]));
+      });
     };
-    pustit.addEventListener('click', prehraj);
-    document.querySelectorAll('a[href="#video"]').forEach(function (a) { a.addEventListener('click', prehraj); });
-    video.addEventListener('ended', function () {
-      if (document.fullscreenElement) document.exitFullscreen();
-      video.load();
-      titulka();
+    var napis = function () {
+      stop.classList.toggle('stoji', !chce);
+      stop.querySelector('span').textContent = chce ? 'Zastavit ukázku' : 'Pustit ukázku';
+    };
+    var srovnej = function () {
+      if (!chce || !vidno) { video.pause(); return; }
+      var p = video.play();
+      // Prohlížeč samospuštění nepovolil (třeba úsporný režim): zůstane obrázek a tlačítko Pustit
+      if (p) p.catch(function (e) { if (e.name === 'NotAllowedError') { chce = false; napis(); } });
+    };
+    var pust = function (odkud) {
+      chce = true; vidno = true;
+      if (odkud !== undefined) {
+        if (video.readyState) video.currentTime = odkud;
+        else video.addEventListener('loadedmetadata', function () { video.currentTime = odkud; }, { once: true });
+      }
+      napis(); srovnej();
+    };
+    var prepni = function () { if (chce) { chce = false; napis(); srovnej(); } else pust(); };
+    video.addEventListener('playing', function () { chod.classList.add('bezi'); ted(); });
+    video.addEventListener('timeupdate', ted);
+    video.addEventListener('seeked', ted);
+    video.addEventListener('click', prepni);
+    stop.addEventListener('click', prepni);
+    stop.hidden = false;
+    kroky.forEach(function (k, i) {
+      var b = k.querySelector('button');
+      b.disabled = false;
+      b.addEventListener('click', function () { pust(zacatky[i]); });
     });
-    titulka();
+    document.querySelectorAll('a[href="#ukazka"]').forEach(function (a) { a.addEventListener('click', function () { pust(0); }); });
+    napis();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (z) { vidno = z[z.length - 1].isIntersecting; srovnej(); }, { threshold: 0.4 }).observe(video);
+    } else { vidno = true; srovnej(); }
   }
 
   // ---------- Živá ukázka ----------
@@ -231,7 +259,7 @@
         hk.unobserve(z.target);
         z.target.classList.add('kresli');
       });
-    }, { threshold: 0.5 });
+    }, { threshold: 0.2 });
     kresby.forEach(function (k) { hk.observe(k); });
   } else kresby.forEach(function (k) { k.classList.add('kresli'); });
 

@@ -233,14 +233,28 @@ h1 {
 section.cast { padding: 72px 0; border-top: 1.5px solid var(--line); }
 h2 { font: 800 clamp(32px, 4vw, 46px)/1.05 'Bricolage', sans-serif; letter-spacing: -0.025em; margin: 0 0 28px; max-width: 18em; text-wrap: balance; }
 h3 { font: 700 24px/1.2 'Bricolage', sans-serif; letter-spacing: -0.01em; margin: 0 0 6px; }
-.kroky { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; counter-reset: krok; }
-.carky { display: block; height: 64px; margin-bottom: 14px; }
+/* Tři kroky: vedle nich běží aplikace v telefonu, krok, který je zrovna vidět, svítí zeleně */
+.chod { display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: clamp(48px, 9vw, 120px); }
+.chod h2 { grid-area: 1 / 2; align-self: end; }
+.chod .kroky { grid-area: 2 / 2; }
+.chod-stop { grid-area: 3 / 2; justify-self: start; }
+.chod-telefon { grid-area: 1 / 1 / -1 / 2; align-self: center; aspect-ratio: 300 / 517.8; }
+.chod-telefon video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.kroky { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 34em; }
+.kroky li { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 24px; padding: 14px 0; }
+.kroky h3 { margin: 0 0 4px; }
+.kroky h3 button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-align: left; cursor: pointer; }
+.kroky h3 button:disabled { cursor: default; }
+.kroky h3 button:not(:disabled)::after { content: ''; position: absolute; inset: 0; }
+.carky { display: block; height: 60px; }
 .carky svg { display: block; height: 100%; width: auto; overflow: visible; }
-.carky path { fill: none; stroke: var(--green); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; }
-/* Ručně kreslené šipky mezi kroky, jen když stojí vedle sebe */
-.kroky li { position: relative; }
-.sipka-krok { position: absolute; top: 14px; right: -26px; width: 84px; height: 38px; overflow: visible; }
-.sipka-krok path { fill: none; stroke: var(--ink2); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.carky path { fill: none; stroke: var(--green); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; transition: stroke 300ms; }
+.bezi .kroky li:not(.ted) .carky path { stroke: var(--line); }
+@media (hover: hover) { .bezi .kroky li:not(.ted):hover .carky path { stroke: var(--env-edge); } }
+.chod-stop { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 0 88px; padding: 10px 0; border: 0; background: none; color: var(--ink2); font-size: 16px; cursor: pointer; }
+.chod-stop[hidden], .chod-stop .i-hraj, .chod-stop.stoji .i-stop { display: none; }
+.chod-stop.stoji .i-hraj { display: block; }
+.chod-stop:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 /* Žluté podtržení data, stejná žlutá jako přeškrtnutí ve znaku */
 .datum { display: inline-block; position: relative; }
 .podtrzeni { position: absolute; left: 2%; right: 0; bottom: -12px; width: 96%; height: 16px; overflow: visible; }
@@ -385,7 +399,6 @@ footer .jmeno { font: 700 22px/1.2 'Bricolage', sans-serif; color: var(--white);
 
   .js [data-kresli] path { stroke-dashoffset: 1; }
   .js .kresli path { animation: carka 420ms cubic-bezier(.55, 0, .25, 1) forwards; animation-delay: calc(var(--i) * 170ms + 100ms); }
-  .js .kresli .sipka-krok path { animation-duration: 520ms; }
   .js .kresli .podtrzeni path { animation-duration: 620ms; animation-delay: 250ms; }
   @keyframes carka { to { stroke-dashoffset: 0; } }
 
@@ -435,9 +448,7 @@ footer .jmeno { font: 700 22px/1.2 'Bricolage', sans-serif; color: var(--white);
 @media (max-width: 900px) {
   .uvod { grid-template-columns: 1fr; gap: 44px; padding-block: 16px 64px; }
   .uvod-telefon { max-width: 340px; }
-  .kroky, .dva, footer .wrap { grid-template-columns: 1fr; gap: 28px; }
-  .carky { height: 54px; }
-  .sipka-krok { display: none; }
+  .dva, footer .wrap { grid-template-columns: 1fr; gap: 28px; }
   section.cast { padding: 56px 0; }
   .jen-siroke { display: none; }
 }
@@ -462,30 +473,7 @@ footer .jmeno { font: 700 22px/1.2 'Bricolage', sans-serif; color: var(--white);
 .zaver p.zaver-pozn { margin: 18px 0 0; font-size: 17px; }
 .zaver p.zaver-pozn a { color: inherit; text-underline-offset: 3px; }
 
-/* Video, QR kód do telefonu, pro koho to je */
-.film {
-  position: relative; overflow: hidden; border-radius: 20px; background: var(--green);
-  aspect-ratio: 16 / 9; max-width: max(560px, calc((100svh - 190px) * 16 / 9));
-}
-@media (min-width: 901px) { #video { padding-top: 32px; } }
-.film video { display: block; width: 100%; height: 100%; }
-.film-pustit { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
-.film-pustit[hidden] { display: none; }
-.film-pustit:focus-visible { outline: 4px solid var(--tally); outline-offset: -8px; }
-.film-znacka {
-  position: absolute; left: 7.3%; top: 62%; display: inline-flex; align-items: center; gap: 12px;
-  padding: 16px 24px 16px 20px; border-radius: 16px; background: var(--white); color: var(--ink);
-  border-bottom: 5px solid #B9D3C5; font-weight: 700; font-size: 21px; line-height: 1.2;
-}
-.film-znacka svg { flex: none; color: var(--green); }
-.film-cas { font-weight: 400; color: var(--ink2); }
-@media (hover: hover) { .film-pustit:hover .film-znacka { background: var(--green-tint); } }
-@media (max-width: 700px) {
-  .film { margin-inline: calc(var(--okraj) * -1); max-width: none; border-radius: 0; }
-  .film-znacka { top: 58%; gap: 8px; padding: 10px 14px 10px 12px; border-radius: 12px; border-bottom-width: 4px; font-size: 17px; }
-  .film-znacka svg { width: 22px; height: 22px; }
-  .film-text { display: none; }
-}
+/* QR kód do telefonu, pro koho to je */
 .do-telefonu { display: none; align-items: center; gap: 16px; margin-top: 24px; max-width: 27em; }
 .do-telefonu img { flex: none; border-radius: 10px; border: 1.5px solid var(--line); }
 .do-telefonu p { margin: 0; font-size: 17px; line-height: 1.45; color: var(--ink2); }
@@ -495,3 +483,11 @@ footer .jmeno { font: 700 22px/1.2 'Bricolage', sans-serif; color: var(--white);
 .srovnani-odkaz { margin: 24px 0 0; }
 .cenik-koupit { display: inline-block; margin-top: 6px; padding: 8px 0; font-weight: 700; }
 @media (max-width: 800px) { .pro-koho { grid-template-columns: 1fr; gap: 36px; } }
+
+@media (max-width: 760px) {
+  .chod { display: block; }
+  .chod-telefon { width: min(250px, 34svh); margin: 0 auto 26px; }
+  .kroky li { grid-template-columns: 48px 1fr; gap: 16px; padding: 12px 0; }
+  .carky { height: 46px; }
+  .chod-stop { margin: 8px 0 0 64px; }
+}
