@@ -15,6 +15,28 @@
     linka();
   }
 
+  // ---------- Video: titulka s velkým tlačítkem, lišta až při přehrávání ----------
+  var film = document.getElementById('film');
+  if (film) {
+    var video = film.querySelector('video'), pustit = film.querySelector('.film-pustit');
+    var titulka = function () { video.controls = false; pustit.hidden = false; };
+    var prehraj = function () {
+      pustit.hidden = true;
+      video.controls = true;
+      video.focus({ preventScroll: true });
+      var p = video.play();
+      if (p) p.catch(function () {});
+    };
+    pustit.addEventListener('click', prehraj);
+    document.querySelectorAll('a[href="#video"]').forEach(function (a) { a.addEventListener('click', prehraj); });
+    video.addEventListener('ended', function () {
+      if (document.fullscreenElement) document.exitFullscreen();
+      video.load();
+      titulka();
+    });
+    titulka();
+  }
+
   // ---------- Živá ukázka ----------
   var zivy = document.getElementById('zivy');
   if (zivy) {

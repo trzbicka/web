@@ -136,10 +136,18 @@
   <section class="cast" id="video">
     <div class="wrap">
       <h2>Podívejte se, jak to chodí</h2>
-      <video class="film" controls playsinline preload="none" width="1920" height="1080" poster="/video/nahled.jpg" aria-label="Půlminutové video: zápis platby 650 Kč, odeslání finanční správě, večerní report">
-        <source src="/video/trzbicka.mp4" type="video/mp4">
-      </video>
-      <p class="film-pozn">Skutečné obrazovky z aplikace, zkušební tržby. Video nemá mluvené slovo.</p>
+      <div class="film" id="film">
+        <video controls playsinline preload="none" width="1920" height="1080" poster="/video/titulka.jpg" aria-label="Půlminutové video: zápis platby 650 Kč, odeslání finanční správě, večerní report">
+          <source src="/video/trzbicka.mp4" type="video/mp4">
+        </video>
+        <button class="film-pustit" type="button" aria-label="Přehrát video, 31 sekund" hidden>
+          <span class="film-znacka">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+            <span class="film-text">Přehrát video</span>
+            <span class="film-cas">0:31</span>
+          </span>
+        </button>
+      </div>
     </div>
   </section>
 

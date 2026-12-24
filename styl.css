@@ -463,8 +463,29 @@ footer .jmeno { font: 700 22px/1.2 'Bricolage', sans-serif; color: var(--white);
 .zaver p.zaver-pozn a { color: inherit; text-underline-offset: 3px; }
 
 /* Video, QR kód do telefonu, pro koho to je */
-.film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; background: var(--green); }
-.film-pozn { margin: 14px 0 0; font-size: 16px; color: var(--ink2); }
+.film {
+  position: relative; overflow: hidden; border-radius: 20px; background: var(--green);
+  aspect-ratio: 16 / 9; max-width: max(560px, calc((100svh - 190px) * 16 / 9));
+}
+@media (min-width: 901px) { #video { padding-top: 32px; } }
+.film video { display: block; width: 100%; height: 100%; }
+.film-pustit { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
+.film-pustit[hidden] { display: none; }
+.film-pustit:focus-visible { outline: 4px solid var(--tally); outline-offset: -8px; }
+.film-znacka {
+  position: absolute; left: 7.3%; top: 62%; display: inline-flex; align-items: center; gap: 12px;
+  padding: 16px 24px 16px 20px; border-radius: 16px; background: var(--white); color: var(--ink);
+  border-bottom: 5px solid #B9D3C5; font-weight: 700; font-size: 21px; line-height: 1.2;
+}
+.film-znacka svg { flex: none; color: var(--green); }
+.film-cas { font-weight: 400; color: var(--ink2); }
+@media (hover: hover) { .film-pustit:hover .film-znacka { background: var(--green-tint); } }
+@media (max-width: 700px) {
+  .film { margin-inline: calc(var(--okraj) * -1); max-width: none; border-radius: 0; }
+  .film-znacka { top: 58%; gap: 8px; padding: 10px 14px 10px 12px; border-radius: 12px; border-bottom-width: 4px; font-size: 17px; }
+  .film-znacka svg { width: 22px; height: 22px; }
+  .film-text { display: none; }
+}
 .do-telefonu { display: none; align-items: center; gap: 16px; margin-top: 24px; max-width: 27em; }
 .do-telefonu img { flex: none; border-radius: 10px; border: 1.5px solid var(--line); }
 .do-telefonu p { margin: 0; font-size: 17px; line-height: 1.45; color: var(--ink2); }
