@@ -20,7 +20,9 @@ from pathlib import Path
 WEB = 'https://trzbicka.cz'
 KOREN = Path(__file__).resolve().parent
 VYSTUP = KOREN / '_site'
-NEKOPIROVAT = {'_site', 'clanky', 'sablony', 'stavba.py', '.github', '.git', '.nojekyll'}
+# Návody, které lidé hledají nejčastěji. Na úvodní stránce jsou v tomhle pořadí.
+NA_UVOD = ['koho-se-tyka-eet-2-0', 'eet-v-mobilu', 'porovnani-aplikaci-eet-2-0', 'certifikat-eet-2-0', 'jak-poznat-ze-je-trzba-nahlasena', 'vyjimky-eet']
+NEKOPIROVAT = {'_site', 'oznam.py', 'clanky', 'sablony', 'stavba.py', '.github', '.git', '.nojekyll'}
 
 MESICE = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července',
           'srpna', 'září', 'října', 'listopadu', 'prosince']
@@ -85,15 +87,37 @@ def stranka(titulek, popis, cesta, obsah, typ='website', ld=None):
             .replace('{{obsah}}', obsah))
 
 
-def seznam(clanky, trida='navody'):
+def seznam(clanky, trida='navody', jen_nadpisy=False):
     e = html.escape
     polozky = []
     for c in clanky:
+        if jen_nadpisy:
+            polozky.append(f'<li><a href="/blog/{c["slug"]}/"><span class="n-nadpis">{e(c["nadpis"])}</span></a></li>')
+            continue
         polozky.append(
             f'<li><a href="/blog/{c["slug"]}/"><span class="n-nadpis">{e(c["nadpis"])}</span>'
             f'<span class="n-popis">{e(c["popis"])}</span>'
             f'<time datetime="{c["datum"].isoformat()}">{cesky(c["datum"])}</time></a></li>')
     return f'<ul class="{trida}">\n' + '\n'.join(polozky) + '\n</ul>'
+
+
+def otazky_ld(text):
+    """Časté otázky z úvodní stránky ve formátu pro vyhledávače a AI. Bere je z HTML, takže se nerozejdou."""
+    otazky = []
+    for otazka, odpoved in re.findall(r'<details[^>]*>\s*<summary>(.*?)</summary>\s*(.*?)\s*</details>', text, flags=re.S):
+        cisty = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
+        otazky.append({'@type': 'Question', 'name': cisty(otazka),
+                       'acceptedAnswer': {'@type': 'Answer', 'text': cisty(odpoved)}})
+    ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'cs', 'mainEntity': otazky}
+    return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n'
+
+
+def llms_txt(clanky):
+    """Stručný přehled webu pro AI nástroje. Google ho nepoužívá, jiným nástrojům ušetří čas."""
+    radky = (KOREN / 'sablony' / 'llms.txt').read_text(encoding='utf-8').rstrip().split('\n')
+    radky += ['', '## Návody k EET 2.0', '']
+    radky += [f'- [{c["nadpis"]}]({WEB}/blog/{c["slug"]}/): {c["popis"]}' for c in clanky]
+    return '\n'.join(radky) + '\n'
 
 
 def postav(vse=False):
@@ -112,13 +136,14 @@ def postav(vse=False):
         else:
             shutil.copy2(polozka, cil)
 
-    # Úvodní stránka: tři nejnovější návody místo značky.
+    # Úvodní stránka: vybrané návody místo značky.
     uvod = VYSTUP / 'index.html'
     text = uvod.read_text(encoding='utf-8')
     if clanky:
-        text = text.replace('<!--NAVODY-->', seznam(clanky[:3]))
+        text = text.replace('<!--NAVODY-->', seznam(sorted((c for c in clanky if c['slug'] in NA_UVOD), key=lambda c: NA_UVOD.index(c['slug'])), 'navody kratce', jen_nadpisy=True))
     else:
         text = re.sub(r'<section class="cast" id="navody">.*?</section>\s*', '', text, flags=re.S)
+    text = text.replace('</head>', otazky_ld(text) + '</head>', 1)
     uvod.write_text(text, encoding='utf-8')
 
     # Jednotlivé články.
@@ -184,6 +209,8 @@ def postav(vse=False):
     xml.append('</urlset>')
     (VYSTUP / 'sitemap.xml').write_text('\n'.join(xml) + '\n', encoding='utf-8')
     (VYSTUP / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {WEB}/sitemap.xml\n', encoding='utf-8')
+
+    (VYSTUP / 'llms.txt').write_text(llms_txt(clanky), encoding='utf-8')
 
     # Styl a skript dostanou v odkazu otisk obsahu, aby prohlížeče po změně nebraly starou verzi
     otisky = {}

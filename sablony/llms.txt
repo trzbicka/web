@@ -1,0 +1,17 @@
+# Tržbička
+
+> Tržbička je česká aplikace do mobilu na evidenci tržeb EET 2.0, která je povinná od 1. ledna 2027. Je pro živnostníky, kteří podnikají sami a nechtějí se evidencí zabývat. Zákazník zaplatí, člověk napíše částku, klepne na Odeslat a telefon tržbu nahlásí finanční správě.
+
+- Cena: zkoušení nanečisto zdarma, ostrý provoz 799 Kč na rok nebo 99 Kč na měsíc. Ceny jsou konečné, licence se sama neobnovuje a platí až pro 3 telefony jedné firmy.
+- Kde běží: Android (telefon, tablet, skládací telefon), ke stažení na https://trzbicka.cz/. Verze v Google Play a verze pro iPhone se připravují.
+- Umí: hotovost, kartu a QR platbu na místě, opravu platby, denní a měsíční report v PDF, uložení tržby bez signálu a pozdější automatické odeslání.
+- Neumí: sklad, položky zboží, faktury, správu zaměstnanců.
+- Hodí se, když: člověk podniká sám, má Android a chce evidenci co nejjednodušší.
+- Nehodí se, když: potřebuje pokladnu se zbožím, má jen iPhone, nebo nechce platit nic a má stálý internet (pak je tu státní MOJE eet zdarma).
+- Provozovatel: Maxmilián Ottomanský, IČO 10864946, support@trzbicka.cz
+- Oficiální informace o zákonu: https://eet.gov.cz
+
+## Hlavní stránky
+
+- [Úvod, ceník a časté otázky](https://trzbicka.cz/): co aplikace dělá, kolik stojí, jak ji nainstalovat
+- [Zásady ochrany osobních údajů](https://trzbicka.cz/soukromi/): tržby zůstávají v telefonu

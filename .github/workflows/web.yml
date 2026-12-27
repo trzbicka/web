@@ -32,3 +32,6 @@ jobs:
           path: _site
       - id: nasazeni
         uses: actions/deploy-pages@v4
+      - name: Oznámit Seznamu a Bingu
+        continue-on-error: true
+        run: python3 oznam.py

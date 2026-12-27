@@ -88,9 +88,6 @@ h1 {
 .btn.vedlejsi:hover { color: var(--ink); background: var(--paper2); }
 .btn svg { flex: none; }
 .pozn { margin: 16px 0 0; font-size: 16px; color: var(--ink2); }
-.duvera { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 8px; font-size: 17px; color: var(--ink2); }
-.duvera li { display: flex; align-items: center; gap: 10px; }
-.duvera svg { flex: none; color: var(--green); }
 
 /* Telefon: rám pro snímky i pro živou ukázku */
 .telefon {
@@ -352,6 +349,19 @@ footer .jmeno { font: 700 22px/1.2 'Bricolage', sans-serif; color: var(--white);
 .text table { border-collapse: collapse; width: 100%; font-size: 17px; }
 .text td, .text th { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1.5px solid var(--line); }
 .text th { font-weight: 700; }
+.srovnani small { display: block; font-weight: 400; font-size: 15px; color: var(--ink2); }
+.srovnani tr:first-child td, .srovnani tbody tr:first-child th { background: var(--green-tint); }
+.srovnani tbody tr:first-child th { padding-left: 12px; border-radius: 10px 0 0 10px; }
+.srovnani tbody tr:first-child td:last-child { border-radius: 0 10px 10px 0; }
+@media (max-width: 640px) {
+  .srovnani thead { display: none; }
+  .srovnani, .srovnani tbody, .srovnani tr, .srovnani th, .srovnani td { display: block; }
+  .srovnani tr { padding: 14px 0; border-bottom: 1.5px solid var(--line); }
+  .srovnani tbody tr:first-child { padding: 14px 16px; border-radius: 12px; border-bottom: 0; background: var(--green-tint); }
+  .srovnani tbody th, .srovnani tbody tr:first-child th { padding: 0 0 6px; border: 0; font-size: 20px; }
+  .srovnani tbody td { display: grid; grid-template-columns: 7.5em 1fr; gap: 10px; padding: 3px 0; border: 0; }
+  .srovnani td::before { content: attr(data-co); color: var(--ink2); }
+}
 .platnost { color: var(--ink2); font-size: 17px; }
 
 /* Návody: seznam článků na úvodní stránce i v přehledu */
@@ -491,3 +501,19 @@ footer .jmeno { font: 700 22px/1.2 'Bricolage', sans-serif; color: var(--white);
   .carky { height: 46px; }
   .chod-stop { margin: 8px 0 0 64px; }
 }
+
+/* Na kterých telefonech Tržbička je: Android a iPhone */
+.systemy { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 34em; }
+.systemy li { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--white); }
+.systemy li > svg { justify-self: center; margin-top: 1px; color: var(--ink); }
+.systemy .hned > svg { color: var(--green); }
+.systemy b { display: block; font: 700 21px/1.3 'Bricolage', sans-serif; color: var(--ink); }
+.systemy .stav { display: inline-block; margin: 5px 0 6px; padding: 2px 9px; border-radius: 7px; background: var(--paper2); color: var(--ink2); font-size: 15px; font-weight: 700; }
+.systemy .hned .stav { background: var(--green); color: var(--white); }
+.systemy p { margin: 0; font-size: 16px; line-height: 1.4; color: var(--ink2); }
+@media (max-width: 420px) { .systemy { grid-template-columns: 1fr; } }
+
+/* Patička: údaje, nejhledanější návody, kontakt */
+footer .wrap { grid-template-columns: 1.3fr 1fr 1.1fr; }
+footer .znacky { margin-top: 14px; font-size: 14px; color: #B4C0B9; }
+@media (max-width: 900px) { footer .wrap { grid-template-columns: 1fr; } }
