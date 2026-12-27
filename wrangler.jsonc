@@ -1,0 +1,19 @@
+// Hostování webu na Cloudflare. Nasazení: ./nasadit.sh
+{
+  "name": "trzbicka-web",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "trzbicka.cz/*", "zone_name": "trzbicka.cz" },
+    { "pattern": "www.trzbicka.cz/*", "zone_name": "trzbicka.cz" }
+  ],
+  "assets": {
+    "directory": "./_site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Jen stránky a video jdou přes kód ve worker/. Obrázky, písma a styl podává Cloudflare přímo, bez limitu.
+    "run_worker_first": ["/", "/blog/*", "/soukromi/*", "/video/*"]
+  }
+}

@@ -1,8 +1,8 @@
 """Sestaví web do složky _site.
 
 Články leží ve složce clanky/ jako HTML s hlavičkou (nadpis, popis, datum).
-Článek s budoucím datem se nevydá. GitHub Actions web staví každou noc,
-takže články vycházejí samy v den, který mají v hlavičce.
+Článek s budoucím datem se nevydá, dokud se web v ten den nebo později znovu nenahraje.
+Na Cloudflare web nahrává ./nasadit.sh.
 
 Spuštění: python stavba.py            (jen vydané články)
           python stavba.py --vse      (náhled všech, i budoucích)
@@ -22,7 +22,7 @@ KOREN = Path(__file__).resolve().parent
 VYSTUP = KOREN / '_site'
 # Návody, které lidé hledají nejčastěji. Na úvodní stránce jsou v tomhle pořadí.
 NA_UVOD = ['koho-se-tyka-eet-2-0', 'eet-v-mobilu', 'porovnani-aplikaci-eet-2-0', 'certifikat-eet-2-0', 'jak-poznat-ze-je-trzba-nahlasena', 'vyjimky-eet']
-NEKOPIROVAT = {'_site', 'oznam.py', 'clanky', 'sablony', 'stavba.py', '.github', '.git', '.nojekyll'}
+NEKOPIROVAT = {'_site', 'oznam.py', 'clanky', 'sablony', 'stavba.py', 'nasadit.sh', 'worker', 'wrangler.jsonc', 'CNAME', '__pycache__'}
 
 MESICE = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července',
           'srpna', 'září', 'října', 'listopadu', 'prosince']
@@ -128,7 +128,7 @@ def postav(vse=False):
         shutil.rmtree(VYSTUP)
     VYSTUP.mkdir()
     for polozka in KOREN.iterdir():
-        if polozka.name in NEKOPIROVAT:
+        if polozka.name in NEKOPIROVAT or polozka.name.startswith('.'):
             continue
         cil = VYSTUP / polozka.name
         if polozka.is_dir():
@@ -198,9 +198,17 @@ def postav(vse=False):
                 '/blog/', obsah),
         encoding='utf-8')
 
+    # Stránka pro adresu, která na webu není.
+    (VYSTUP / '404.html').write_text(
+        stranka('Stránka tu není: Tržbička', 'Tahle adresa na webu Tržbičky není.', '/',
+                '<main class="wrap">\n<div class="text">\n<h1>Tahle stránka tu není</h1>\n'
+                '<p>Adresa je asi špatně opsaná. Zkuste <a href="/">úvodní stránku</a> nebo <a href="/blog/">návody</a>.</p>\n'
+                '</div>\n</main>'),
+        encoding='utf-8')
+
     # Mapa webu pro vyhledávače.
     posledni = max([c['upraveno'] for c in clanky], default=den)
-    adresy = [('/', posledni), ('/blog/', posledni), ('/soukromi/', dt.date(2026, 12, 20))]
+    adresy = [('/', posledni), ('/blog/', posledni), ('/soukromi/', dt.date(2026, 12, 27))]
     adresy += [(f'/blog/{c["slug"]}/', c['upraveno']) for c in clanky]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
