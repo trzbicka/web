@@ -1,5 +1,6 @@
 #!/bin/bash
-# Postaví web, nahraje ho na Cloudflare a oznámí změny Seznamu a Bingu.
+# Ruční nahrání webu na Cloudflare z Macu. Běžně není potřeba, po pushi web nahraje GitHub.
+# Je nutné jen po změně adres (routes) ve wrangler.jsonc.
 # Potřebuje přihlášený wrangler ze složky server (npx wrangler login).
 set -euo pipefail
 cd "$(dirname "$0")"

@@ -1,8 +1,8 @@
 """Sestaví web do složky _site.
 
 Články leží ve složce clanky/ jako HTML s hlavičkou (nadpis, popis, datum).
-Článek s budoucím datem se nevydá, dokud se web v ten den nebo později znovu nenahraje.
-Na Cloudflare web nahrává ./nasadit.sh.
+Článek s budoucím datem se nevydá. GitHub Actions web staví a nahrává každou noc,
+takže články vycházejí samy v den, který mají v hlavičce.
 
 Spuštění: python stavba.py            (jen vydané články)
           python stavba.py --vse      (náhled všech, i budoucích)

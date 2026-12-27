@@ -1,18 +1,44 @@
-# Po každé změně zkusí web postavit, aby se chyba poznala hned.
-# Web se odsud nenahrává, na Cloudflare ho posílá ./nasadit.sh z Macu.
+# Postaví web a nahraje ho na Cloudflare.
+# Běží po každé změně a každou noc po půlnoci, aby vyšly články s dnešním datem.
+# Klíč CLOUDFLARE_API_TOKEN umí měnit jen web (Worker trzbicka-web), ne server licencí ani doménu.
+# Proto se tu nahrává jen nová verze. Změnu adres ve wrangler.jsonc nahraje ./nasadit.sh z Macu.
 name: Web
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '5 23 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: web
+  cancel-in-progress: false
+
+env:
+  WRANGLER: wrangler@4.173.1
+  WRANGLER_HIDE_BANNER: 'true'
+  VERZE: g${{ github.run_id }}-${{ github.run_attempt }}
 
 jobs:
   stavba:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - run: python3 stavba.py
+      - name: Nahrát na Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: f1855c8837bad9e24696c1cb8186bf6d
+        run: |
+          npx --yes "$WRANGLER" versions upload --tag "$VERZE" --message "${GITHUB_SHA::7}"
+          npx --yes "$WRANGLER" versions deploy --version-tag "$VERZE@100%" --yes
+      - name: Oznámit Seznamu a Bingu
+        continue-on-error: true
+        run: python3 oznam.py

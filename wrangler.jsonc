@@ -1,4 +1,4 @@
-// Hostování webu na Cloudflare. Nasazení: ./nasadit.sh
+// Hostování webu na Cloudflare. Nahrává ho GitHub po každém pushi, ručně jde ./nasadit.sh
 {
   "name": "trzbicka-web",
   "main": "worker/index.js",
